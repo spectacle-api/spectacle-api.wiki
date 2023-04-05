@@ -13,7 +13,7 @@ value. This endpoint requires a public API key.
 
     GET /1/balance/:currency_id
 
-### Request Parameters
+#### Request Parameters
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
@@ -22,7 +22,7 @@ value. This endpoint requires a public API key.
 ## Response
 The API responds with the following depending on the result.
 
-### Success
+#### Success
 Returns the balance list.
 
 ```json
@@ -31,17 +31,17 @@ Returns the balance list.
 }
 ```
 
-### Bad Request
+#### Bad Request
 Bad request.  Check your request parameters.
 
      HTTP/1.1 400 Bad Request
 
-### Auth Failure
+#### Auth Failure
 Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
 
      HTTP/1.1 403 Forbidden
 
-### All other error codes.
+#### All other error codes.
 Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
@@ -52,14 +52,14 @@ Gets all the balances for the specified user.  This endpoint requires a public A
 
     GET /1/balance
 
-### Request Parameters
+#### Request Parameters
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
 ## Response
 The API responds with the following depending on the result.
 
-### Success
+#### Success
 Returns the balance list.
 
 ```json
@@ -69,17 +69,17 @@ Returns the balance list.
 }
 ```
 
-### Bad Request
+#### Bad Request
 Bad request.  Check your request parameters.
 
      HTTP/1.1 400 Bad Request
 
-### Auth Failure
+#### Auth Failure
 Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
 
      HTTP/1.1 403 Forbidden
 
-### All other error codes.
+#### All other error codes.
 Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
@@ -89,91 +89,191 @@ Grants the specificed currency to the user.
 
     POST /1/grant/:currency_id
 
-### Request Parameters
+#### Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
 **user_id** - _string_ - The GUID for the user to app currency.
 
-**amount** - _number_ - The number of tokens to grant to the user.  Can be
-positive or negative.
+**amount** - _number_ - The number of tokens to grant to the user.  Must be positive.
 
 *optional* Taxonomy event properties
 
 ## Response
 The API responds with the following depending on the result.
 
-### Success
+#### Success
 Returns 200 OK on success.
 
-### Bad Request
+#### Bad Request
 Bad request.  Check your request parameters.
 
      HTTP/1.1 400 Bad Request
 
-### Auth Failure
+#### Auth Failure
 Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
 
      HTTP/1.1 401 Forbidden
 
-### Not Found
+#### Not Found
 Currency not found.  Check your `currency_id`.
 
      HTTP/1.1 404 Not Found
 
-### Payment Required
+#### Payment Required
 Your account is not allowed to issue that currency based on policy.
 
      HTTP/1.1 402 Payment Required
 
-### All other error codes.
+#### All other error codes.
 Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
 ## Consume Currency
-Modifies the specificed currency balance to the user.  Reduces balance with
+Consumes the specificed currency from the user.
 
     POST /1/consume/:currency_id
 
-### Request Parameters
+#### Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
 **user_id** - _string_ - The GUID for the user to app currency.
 
-**amount** - _number_ - The number of tokens to grant to the user.  Can be
-positive or negative.
+**amount** - _number_ - The number of tokens to consume from the user.  Must be positive.
 
-*optional* Taxonomy event properties
+*optional* Taxonomy event properties.
 
 ## Response
 The API responds with the following depending on the result.
 
-### Success
+#### Success
 Returns 200 OK on success.
 
-### Bad Request
+#### Bad Request
 Bad request.  Check your request parameters.
 
      HTTP/1.1 400 Bad Request
 
-### Auth Failure
+#### Auth Failure
 Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
 
      HTTP/1.1 401 Forbidden
 
-### Not Found
+#### Not Found
 Currency not found.  Check your `currency_id`.
 
      HTTP/1.1 404 Not Found
 
-### Payment Required
-Your account is not allowed to issue that currency based on policy.
+#### Payment Required
+Your account is not allowed to consume that currency based on policy.
 
      HTTP/1.1 402 Payment Required
 
-### All other error codes.
+#### Insufficent Balance
+User does not have that amount of the `currency_id`
+
+     HTTP/1.1 412 Precondition Failed
+
+#### All other error codes.
+Internal server error. Clients should treat these as soft errors.
+
+     HTTP/1.1 500 Internal Server Error
+
+## Revoke Currency
+Revokes the specificed currency from the user.  Should be used to reverse a grant.
+
+    POST /1/revoke/:currency_id
+
+#### Request Parameters
+
+**currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
+
+**user_id** - _string_ - The GUID for the user to app currency.
+
+**amount** - _number_ - The number of tokens to revoke from the user.  Must be positive.
+
+*optional* Taxonomy event properties.
+
+## Response
+The API responds with the following depending on the result.
+
+#### Success
+Returns 200 OK on success.
+
+#### Bad Request
+Bad request.  Check your request parameters.
+
+     HTTP/1.1 400 Bad Request
+
+#### Auth Failure
+Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
+
+     HTTP/1.1 401 Forbidden
+
+#### Not Found
+Currency not found.  Check your `currency_id`.
+
+     HTTP/1.1 404 Not Found
+
+#### Payment Required
+Your account is not allowed to revoke that currency based on policy.
+
+     HTTP/1.1 402 Payment Required
+
+#### Insufficent Balance
+User does not have that many of the specified currency.
+
+     HTTP/1.1 412 Precondition Failed
+
+#### All other error codes.
+Internal server error. Clients should treat these as soft errors.
+
+     HTTP/1.1 500 Internal Server Error
+
+## Refund Currency
+Refunds the specificed currency from the user.  Should be used to reverse a consume.
+
+    POST /1/refund/:currency_id
+
+#### Request Parameters
+
+**currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
+
+**user_id** - _string_ - The GUID for the user to app currency.
+
+**amount** - _number_ - The number of tokens to refund to the user.  Must be positive.
+
+*optional* Taxonomy event properties.
+
+## Response
+The API responds with the following depending on the result.
+
+#### Success
+Returns `200 OK` on success.
+
+#### Bad Request
+Bad request.  Check your request parameters.
+
+     HTTP/1.1 400 Bad Request
+
+#### Auth Failure
+Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
+
+     HTTP/1.1 401 Forbidden
+
+#### Not Found
+Currency not found.  Check your `currency_id`.
+
+     HTTP/1.1 404 Not Found
+
+#### Payment Required
+Your account is not allowed to refund that currency based on policy.
+
+     HTTP/1.1 402 Payment Required
+
+#### All other error codes.
 Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
