@@ -5,7 +5,6 @@ All calls are made on the API endpoint:
 
     https://api.spectacle-server.com
 
-
 ## Single Balance Request
 Gets the balance of a specified currency.  Fastest way to get a balance and
 should be prefered over the bulk balance request for app display of a single
@@ -19,7 +18,7 @@ value. This endpoint requires a public API key.
 
 **currency_id** - _string_ - The ID of the currency to retrieve, i.e. `spectacle_token`
 
-## Response
+#### Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -56,7 +55,7 @@ Gets all the balances for the specified user.  This endpoint requires a public A
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
-## Response
+### Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -99,7 +98,7 @@ Grants the specificed currency to the user.
 
 *optional* Taxonomy event properties
 
-## Response
+### Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -145,7 +144,7 @@ Consumes the specificed currency from the user.
 
 *optional* Taxonomy event properties.
 
-## Response
+### Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -196,7 +195,7 @@ Revokes the specificed currency from the user.  Should be used to reverse a gran
 
 *optional* Taxonomy event properties.
 
-## Response
+### Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -247,7 +246,7 @@ Refunds the specificed currency from the user.  Should be used to reverse a cons
 
 *optional* Taxonomy event properties.
 
-## Response
+### Response
 The API responds with the following depending on the result.
 
 #### Success
