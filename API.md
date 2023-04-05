@@ -5,6 +5,54 @@ All calls are made on the API endpoint:
 
     https://api.spectacle-server.com
 
+# API Authentication
+All calls require either a public API key or a private API key.  Private API
+keys are required to modify balances of any users.  Public API keys can be used
+to retrieve balances of a specificed user.
+
+## Public API Key
+Public API keys can be presented in the query string or as a custom header.
+The header `X-Spectacle-Public-Key` is used for the public API key, or the query
+parameter `spectacle_public_key`.
+
+#### Header example
+```
+GET /1/balance/spectacle_token?user_id=123 HTTP/1.1
+Host: api.spectacle-server.com
+Browser-Agent: curl/7.84.0
+Accept: */*
+X-Spectacle-Public-Key: sp_pub_1234567890abcd
+
+```
+
+#### Query example
+```
+GET /1/balance/spectacle_token?user_id=123&spectacle_public_key=sp_pub_123456 HTTP/1.1
+Host: api.spectacle-server.com
+Browser-Agent: curl/7.84.0
+Accept: */*
+
+```
+
+## Private API Key
+The private API keys is used for all balance changes.  This key should not be
+sent to clients.
+The header `X-Spectacle-Private-Key` is used for the private API key, or the
+post parameter `spectacle_private_key`.
+
+#### Header example
+```
+POST /1/grant/spectacle_token HTTP/1.1
+Host: api.spectacle-server.com
+Browser-Agent: curl/7.84.0
+Accept: */*
+Content-Type: application/json
+Content-Length: 37
+X-Spectacle-Private-Key: sp_private_98767543210abcd
+
+{ "user_id": "12345", "amount": 100 }
+```
+
 # Single Balance Request
 Gets the balance of a specified currency.  Fastest way to get a balance and
 should be prefered over the bulk balance request for app display of a single
@@ -85,6 +133,7 @@ Internal server error. Clients should treat these as soft errors.
 
 # Grant Currency
 Grants the specificed currency to the user.
+This endpoint requires a private API key.
 
     POST /1/grant/:currency_id
 
@@ -131,6 +180,7 @@ Internal server error. Clients should treat these as soft errors.
 
 # Consume Currency
 Consumes the specificed currency from the user.
+This endpoint requires a private API key.
 
     POST /1/consume/:currency_id
 
@@ -182,6 +232,7 @@ Internal server error. Clients should treat these as soft errors.
 
 # Revoke Currency
 Revokes the specificed currency from the user.  Should be used to reverse a grant.
+This endpoint requires a private API key.
 
     POST /1/revoke/:currency_id
 
@@ -233,6 +284,7 @@ Internal server error. Clients should treat these as soft errors.
 
 # Refund Currency
 Refunds the specificed currency from the user.  Should be used to reverse a consume.
+This endpoint requires a private API key.
 
     POST /1/refund/:currency_id
 
