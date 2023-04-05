@@ -12,7 +12,7 @@ value. This endpoint requires a public API key.
 
     GET /1/balance/:currency_id
 
-#### Request Parameters
+## Request Parameters
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
@@ -51,7 +51,7 @@ Gets all the balances for the specified user.  This endpoint requires a public A
 
     GET /1/balance
 
-#### Request Parameters
+## Request Parameters
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
@@ -88,7 +88,7 @@ Grants the specificed currency to the user.
 
     POST /1/grant/:currency_id
 
-#### Request Parameters
+## Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
@@ -134,7 +134,7 @@ Consumes the specificed currency from the user.
 
     POST /1/consume/:currency_id
 
-#### Request Parameters
+## Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
@@ -185,7 +185,7 @@ Revokes the specificed currency from the user.  Should be used to reverse a gran
 
     POST /1/revoke/:currency_id
 
-#### Request Parameters
+## Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
@@ -236,7 +236,7 @@ Refunds the specificed currency from the user.  Should be used to reverse a cons
 
     POST /1/refund/:currency_id
 
-#### Request Parameters
+## Request Parameters
 
 **currency_id** - _string_ - The ID of the currency to issue, i.e. `spectacle_token`
 
