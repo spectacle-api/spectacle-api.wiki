@@ -1,11 +1,11 @@
 Welcome to the Spectacle API.
 
-## API Endpoint
+# API Endpoint
 All calls are made on the API endpoint:
 
     https://api.spectacle-server.com
 
-## Single Balance Request
+# Single Balance Request
 Gets the balance of a specified currency.  Fastest way to get a balance and
 should be prefered over the bulk balance request for app display of a single
 value. This endpoint requires a public API key.
@@ -18,7 +18,7 @@ value. This endpoint requires a public API key.
 
 **currency_id** - _string_ - The ID of the currency to retrieve, i.e. `spectacle_token`
 
-#### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -46,7 +46,7 @@ Internal server error. Clients should treat these as soft errors.
      HTTP/1.1 500 Internal Server Error
 
 
-## Bulk Balance Request
+# Bulk Balance Request
 Gets all the balances for the specified user.  This endpoint requires a public API key.
 
     GET /1/balance
@@ -55,7 +55,7 @@ Gets all the balances for the specified user.  This endpoint requires a public A
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
-### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -83,7 +83,7 @@ Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
-## Grant Currency
+# Grant Currency
 Grants the specificed currency to the user.
 
     POST /1/grant/:currency_id
@@ -98,7 +98,7 @@ Grants the specificed currency to the user.
 
 *optional* Taxonomy event properties
 
-### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -129,7 +129,7 @@ Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
-## Consume Currency
+# Consume Currency
 Consumes the specificed currency from the user.
 
     POST /1/consume/:currency_id
@@ -144,7 +144,7 @@ Consumes the specificed currency from the user.
 
 *optional* Taxonomy event properties.
 
-### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -180,7 +180,7 @@ Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
-## Revoke Currency
+# Revoke Currency
 Revokes the specificed currency from the user.  Should be used to reverse a grant.
 
     POST /1/revoke/:currency_id
@@ -195,7 +195,7 @@ Revokes the specificed currency from the user.  Should be used to reverse a gran
 
 *optional* Taxonomy event properties.
 
-### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -231,7 +231,7 @@ Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
-## Refund Currency
+# Refund Currency
 Refunds the specificed currency from the user.  Should be used to reverse a consume.
 
     POST /1/refund/:currency_id
@@ -246,7 +246,7 @@ Refunds the specificed currency from the user.  Should be used to reverse a cons
 
 *optional* Taxonomy event properties.
 
-### Response
+## Response
 The API responds with the following depending on the result.
 
 #### Success
@@ -277,7 +277,7 @@ Internal server error. Clients should treat these as soft errors.
 
      HTTP/1.1 500 Internal Server Error
 
-## Event Taxonomy Properties
+# Event Taxonomy Properties
 All POST calls can have these optional taxonomy properties for analytics.
 Please see your product manager for definition of what to put in each
 field for the particular event.
