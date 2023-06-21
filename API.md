@@ -32,8 +32,8 @@ X-Spectacle-Private-Key: sp_private_98767543210abcd
 ## Public API Key
 Public API keys can be presented in the query string or as a custom header.
 The header `X-Spectacle-Public-Key` is used for the public API key, or the query
-parameter `spectacle_public_key`. All requests with the Public Key use user_session_keys.
-user_session_keys can only be created with the Private Key.
+parameter `spectacle_public_key`. All requests with the public API key use `user_session_key`s.
+`user_session_key` can only be created with the private API key.
 
 #### Header example
 ```
