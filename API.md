@@ -3,7 +3,7 @@ Welcome to the Spectacle API.
 # API Endpoint
 All calls are made on the API endpoint:
 
-    https://api.spectacle-server.com
+    https://api-prod.spectacleapp.lol
 
 # API Authentication
 All calls require either a public API key or a private API key.  Private API
