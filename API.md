@@ -10,33 +10,9 @@ All calls require either a public API key or a private API key.  Private API
 keys are required to modify balances of any users.  Public API keys can be used
 to retrieve balances of a specificed user.
 
-## Public API Key
-Public API keys can be presented in the query string or as a custom header.
-The header `X-Spectacle-Public-Key` is used for the public API key, or the query
-parameter `spectacle_public_key`.
-
-#### Header example
-```
-GET /1/balance/spectacle_token?user_id=123 HTTP/1.1
-Host: api.spectacle-server.com
-Browser-Agent: curl/7.84.0
-Accept: */*
-X-Spectacle-Public-Key: sp_pub_1234567890abcd
-
-```
-
-#### Query example
-```
-GET /1/balance/spectacle_token?user_id=123&spectacle_public_key=sp_pub_123456 HTTP/1.1
-Host: api.spectacle-server.com
-Browser-Agent: curl/7.84.0
-Accept: */*
-
-```
-
 ## Private API Key
-The private API keys is used for all balance changes.  This key should not be
-sent to clients.
+The private API keys is required for all balance changes.  This key should not be
+sent to clients.  It can also be used in all other requests, along with user_ids.
 The header `X-Spectacle-Private-Key` is used for the private API key, or the
 post parameter `spectacle_private_key`.
 
@@ -53,16 +29,43 @@ X-Spectacle-Private-Key: sp_private_98767543210abcd
 { "user_id": "12345", "amount": 100 }
 ```
 
+## Public API Key
+Public API keys can be presented in the query string or as a custom header.
+The header `X-Spectacle-Public-Key` is used for the public API key, or the query
+parameter `spectacle_public_key`. All requests with the Public Key use user_session_keys.
+user_session_keys can only be created with the Private Key.
+
+#### Header example
+```
+GET /1/balance/spectacle_token?user_session_key=xxxz HTTP/1.1
+Host: api.spectacle-server.com
+Browser-Agent: curl/7.84.0
+Accept: */*
+X-Spectacle-Public-Key: sp_pub_1234567890abcd
+
+```
+
+#### Query example
+```
+GET /1/balance/spectacle_token?user_session_key=123&spectacle_public_key=sp_pub_123456 HTTP/1.1
+Host: api.spectacle-server.com
+Browser-Agent: curl/7.84.0
+Accept: */*
+
+```
+
 # Single Balance Request
 Gets the balance of a specified currency.  Fastest way to get a balance and
-should be prefered over the bulk balance request for app display of a single
+should be preffered over the bulk balance request for app display of a single
 value. This endpoint requires a public API key.
 
     GET /1/balance/:currency_id
 
 ## Request Parameters
 
-**user_id** - _string_ - The GUID for the user to check a balance
+**user_id** - _string_ - (with private key) The GUID for the user to check a balance
+
+**user_session_key** - _string_ - (with public key) The session key for the user to check a balance
 
 **currency_id** - _string_ - The ID of the currency to retrieve, i.e. `spectacle_token`
 
@@ -103,6 +106,8 @@ Gets all the balances for the specified user.  This endpoint requires a public A
 
 **user_id** - _string_ - The GUID for the user to check a balance
 
+**user_session_key** - _string_ - (with public key) The session key for the user to check a balance
+
 ## Response
 The API responds with the following depending on the result.
 
@@ -125,6 +130,72 @@ Bad request.  Check your request parameters.
 Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
 
      HTTP/1.1 403 Forbidden
+
+#### All other error codes.
+Internal server error. Clients should treat these as soft errors.
+
+     HTTP/1.1 500 Internal Server Error
+
+# Create User Session
+Creates a user session key for the specificed user_id.
+This endpoint requires a private API key.
+
+    POST /1/user_session
+
+## Request Parameters
+
+**user_id** - _string_ - The GUID for the user.
+
+**user_session_key** - _string_ - The user session key, should be a high entropy secret, at least 32 characters long.
+
+**replace** - _boolean_ - (optional) Removes all other user_session_key's for the specified user.
+
+## Response
+The API responds with the following depending on the result.
+
+#### Success
+Returns 200 OK on success.
+
+#### Bad Request
+Bad request.  Check your request parameters.
+
+     HTTP/1.1 400 Bad Request
+
+#### Auth Failure
+Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
+
+     HTTP/1.1 401 Forbidden
+
+#### All other error codes.
+Internal server error. Clients should treat these as soft errors.
+
+     HTTP/1.1 500 Internal Server Error
+
+# Delete User Session
+Removes all user_session_keys that are associated with the specified user.
+This endpoint requires a private API key.
+
+    DELETE /1/user_session
+
+## Request Parameters
+
+**user_id** - _string_ - The GUID for the user.
+
+## Response
+The API responds with the following depending on the result.
+
+#### Success
+Returns 200 OK on success.
+
+#### Bad Request
+Bad request.  Check your request parameters.
+
+     HTTP/1.1 400 Bad Request
+
+#### Auth Failure
+Bad API key. Verify your API key.  Productions clients should treat this as a fatal error.
+
+     HTTP/1.1 401 Forbidden
 
 #### All other error codes.
 Internal server error. Clients should treat these as soft errors.
