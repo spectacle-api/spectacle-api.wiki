@@ -18,7 +18,7 @@ post parameter `spectacle_private_key`.
 
 #### Header example
 ```
-POST /1/grant/spectacle_token HTTP/1.1
+POST /app/1/grant/spectacle_token HTTP/1.1
 Host: api.spectacle-server.com
 Browser-Agent: curl/7.84.0
 Accept: */*
@@ -37,7 +37,7 @@ parameter `spectacle_public_key`. All requests with the public API key use `user
 
 #### Header example
 ```
-GET /1/balance/spectacle_token?user_session_key=xxxz HTTP/1.1
+GET /app/1/balance/spectacle_token?user_session_key=xxxz HTTP/1.1
 Host: api.spectacle-server.com
 Browser-Agent: curl/7.84.0
 Accept: */*
@@ -47,7 +47,7 @@ X-Spectacle-Public-Key: sp_pub_1234567890abcd
 
 #### Query example
 ```
-GET /1/balance/spectacle_token?user_session_key=123&spectacle_public_key=sp_pub_123456 HTTP/1.1
+GET /app/1/balance/spectacle_token?user_session_key=123&spectacle_public_key=sp_pub_123456 HTTP/1.1
 Host: api.spectacle-server.com
 Browser-Agent: curl/7.84.0
 Accept: */*
@@ -59,7 +59,7 @@ Gets the balance of a specified currency.  Fastest way to get a balance and
 should be preffered over the bulk balance request for app display of a single
 value. This endpoint requires a public API key.
 
-    GET /1/balance/:currency_id
+    GET /app/1/balance/:currency_id
 
 ## Request Parameters
 
@@ -100,7 +100,7 @@ Internal server error. Clients should treat these as soft errors.
 # Bulk Balance Request
 Gets all the balances for the specified user.  This endpoint requires a public API key.
 
-    GET /1/balance
+    GET /app/1/balance
 
 ## Request Parameters
 
@@ -140,7 +140,7 @@ Internal server error. Clients should treat these as soft errors.
 Creates a user session key for the specificed user_id.
 This endpoint requires a private API key.
 
-    POST /1/user_session
+    POST /app/1/user_session
 
 ## Request Parameters
 
@@ -175,7 +175,7 @@ Internal server error. Clients should treat these as soft errors.
 Removes all user_session_keys that are associated with the specified user.
 This endpoint requires a private API key.
 
-    DELETE /1/user_session
+    DELETE /app/1/user_session
 
 ## Request Parameters
 
@@ -206,7 +206,7 @@ Internal server error. Clients should treat these as soft errors.
 Grants the specificed currency to the user.
 This endpoint requires a private API key.
 
-    POST /1/grant/:currency_id
+    POST /app/1/grant/:currency_id
 
 ## Request Parameters
 
@@ -253,7 +253,7 @@ Internal server error. Clients should treat these as soft errors.
 Consumes the specificed currency from the user.
 This endpoint requires a private API key.
 
-    POST /1/consume/:currency_id
+    POST /app/1/consume/:currency_id
 
 ## Request Parameters
 
@@ -305,7 +305,7 @@ Internal server error. Clients should treat these as soft errors.
 Revokes the specificed currency from the user.  Should be used to reverse a grant.
 This endpoint requires a private API key.
 
-    POST /1/revoke/:currency_id
+    POST /app/1/revoke/:currency_id
 
 ## Request Parameters
 
@@ -357,7 +357,7 @@ Internal server error. Clients should treat these as soft errors.
 Refunds the specificed currency from the user.  Should be used to reverse a consume.
 This endpoint requires a private API key.
 
-    POST /1/refund/:currency_id
+    POST /app/1/refund/:currency_id
 
 ## Request Parameters
 
